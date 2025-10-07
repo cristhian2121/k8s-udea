@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-flask
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-flask
+  template:
+    metadata:
+      labels:
+        app: demo-flask
+    spec:
+      containers:
+        - name: demo-flask
+          image: 229168786524.dkr.ecr.us-east-1.amazonaws.com/test/demo-flask:latest
+          ports:
+            - containerPort: 80
+      imagePullSecrets:
+        - name: ecr-secret
